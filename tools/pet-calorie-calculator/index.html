@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cat and dog calorie calculator | Devofworld</title>
+<script src="../../support.js"></script>
+<link rel="stylesheet" href="../../site.css">
+<meta name="description" content="Enter weight and life stage for a daily calorie estimate, then turn it into grams of your own food.">
+<link rel="canonical" href="https://en.devofworld.xyz/tools/pet-calorie-calculator/">
+<link rel="alternate" hreflang="en" href="https://en.devofworld.xyz/tools/pet-calorie-calculator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://devofworld.xyz/tools/pet-calorie-calculator/">
+<meta property="og:title" content="Cat and dog calorie calculator | Devofworld">
+<meta property="og:description" content="Enter weight and life stage for a daily calorie estimate, then turn it into grams of your own food.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cat and dog calorie calculator", "url": "https://en.devofworld.xyz/tools/pet-calorie-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://devofworld.xyz/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do treats count?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A common rule is to keep treats to 10% of daily calories and take that amount out of meals."}}, {"@type": "Question", "name": "Can I use this for a weight loss plan?", "acceptedAnswer": {"@type": "Answer", "text": "Use it to understand the numbers, then agree the plan with your vet. Cats in particular can become ill if they lose weight too fast."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Devofworld", "item": "https://en.devofworld.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://en.devofworld.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Cat and dog calorie calculator", "item": "https://en.devofworld.xyz/tools/pet-calorie-calculator/"}]}]}</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r ">
+<header class="hd"><a class="logo" href="../../" aria-label="Devofworld"><svg viewBox="0 0 26 17" aria-hidden="true"><path d="M5 14a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M0 15.6h26" stroke="currentColor" stroke-width="2.6"/></svg>Devofworld</a>
+<nav aria-label="Main"><a href="../../">Apps</a><a href="../" class="on" aria-current="page">Tools</a><a href="../../blog/">Blog</a></nav>
+<a href="https://devofworld.xyz/tools/pet-calorie-calculator/" lang="zh-Hans">中文</a></header><ol class="crumb" aria-label="Breadcrumb"><li><a href="../../">Devofworld</a></li><li><a href="../">Tools</a></li><li aria-current="page">Cat and dog calorie calculator</li></ol><main><div class="ph"><h1 class="d2">Cat and dog calorie calculator</h1><p class="lead">Enter weight and life stage for a daily calorie estimate, then turn it into grams of your own food.</p></div>
+<section class="tool t-momo" aria-label="Cat and dog calorie calculator"><div class="tg"><div style="display: grid; gap: 24px"><div class="row" role="group" aria-label="Animal"><button class="ghost" type="button" aria-pressed="{{ isCat }}" onClick="{{ cat }}">Cat</button><button class="ghost" type="button" aria-pressed="{{ isDog }}" onClick="{{ dog }}">Dog</button></div>
+<div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px"><label>Weight<input inputmode="decimal" value="{{ w }}" onChange="{{ setW }}"></label><label>Unit<select value="{{ u }}" onChange="{{ setU }}"><option value="kg">kg</option><option value="lb">lb</option></select></label></div>
+<label>Life stage<select value="{{ st }}" onChange="{{ setSt }}"><sc-for list="{{ stages }}" as="o" hint-placeholder-count="4"><option value="{{ o.id }}">{{ o.name }}</option></sc-for></select></label>
+<label>Calories in your food, kcal per 100 g (on the label)<input inputmode="decimal" value="{{ fd }}" onChange="{{ setFd }}"></label></div>
+<div class="res" aria-live="polite"><p class="lab">Estimated daily calories</p><div class="big">{{ kcal }}</div><dl class="fx"><dt>That much food</dt><dd>{{ g }}</dd><dt>Resting energy</dt><dd>{{ rer }}</dd><dt>Life stage factor</dt><dd>{{ k }}</dd></dl><p class="sm mut">An estimate, not veterinary advice. Pregnant, very young, overweight or ill animals need a plan from a vet.</p></div></div></section>
+<section class="sec"><div class="split"><h2 class="d2">How the estimate works</h2><div class="how"><p class="fml">Daily calories = 70 × kg^0.75 × life stage factor</p><p>Vets start with resting energy: 70 × body weight in kilograms to the power of 0.75. That is roughly what the body uses at rest.</p><p>Resting energy is then multiplied by a factor for life stage. A neutered adult cat uses about 1.2, a neutered adult dog about 1.6. Individual animals can need noticeably more or less, so treat the result as a starting point and follow the scale.</p><p>Read next: <a class="u" href="../../blog/how-to-weigh-a-cat-at-home/">How to weigh a cat at home, and when a small change matters</a></p></div></div></section>
+<section class="cta t-momo"><a href="../../apps/momopie/"><img class="ic" src="../../images/momo-icon.png" width="512" height="512" alt="momoPie app icon"></a><div><h2 class="d3">Log meals and watch the weight line.</h2><p style="margin-top: 8px"><a class="u" href="../../apps/momopie/">momoPie</a>, pet care tracker</p></div><div class="getw"><div class="get"><a href="https://apps.apple.com/us/app/momopie-pet-care-tracker/id6780344320"><img src="../../images/as-black-en.png" alt="Download on the App Store"></a></div></div></section>
+<section class="sec" style="--line: #9FB2BC"><div class="split"><h2 class="d2">Questions</h2><div class="faq"><details open><summary>Do treats count?</summary><p>Yes. A common rule is to keep treats to 10% of daily calories and take that amount out of meals.</p></details><details><summary>Can I use this for a weight loss plan?</summary><p>Use it to understand the numbers, then agree the plan with your vet. Cats in particular can become ill if they lose weight too fast.</p></details></div></div></section></main><footer class="ft"><div class="g"><div><a class="logo" href="../../"><svg viewBox="0 0 26 17" aria-hidden="true"><path d="M5 14a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M0 15.6h26" stroke="currentColor" stroke-width="2.6"/></svg>Devofworld</a><p style="max-width: 22em; margin-top: 8px">Small, well-made apps from one independent developer.</p><a class="u" href="mailto:devofworld@outlook.com" style="margin-top: 14px">devofworld@outlook.com</a></div>
+<div><h2>Apps</h2><ul><li><a href="../../apps/kokoi/">kokoi</a></li><li><a href="../../apps/momopie/">momoPie</a></li><li><a href="../../apps/littlebig/">littleBig</a></li><li><a href="../../apps/awesnap/">awe!Snap</a></li></ul></div>
+<div><h2>Tools</h2><ul><li><a href="../stock-average-cost-calculator/">Average cost</a></li><li><a href="./">Pet calories</a></li><li><a href="../subscription-cost-calculator/">Subscriptions</a></li><li><a href="../photo-color-palette/">Photo palette</a></li></ul></div>
+<div><h2>Blog</h2><ul><li><a href="../../blog/how-to-calculate-average-stock-cost/">Average cost</a></li><li><a href="../../blog/how-to-weigh-a-cat-at-home/">Weighing a cat</a></li><li><a href="../../blog/cancel-free-trial-before-renewal/">Free trials</a></li><li><a href="../../blog/design-reference-library/">Reference library</a></li></ul></div></div>
+<div class="b"><span>Operated by Quanyao Architectural Consulting (Haikou) Co., Ltd.</span><a class="u" href="https://beian.miit.gov.cn/">京ICP备2026051887号-1</a><a class="u" href="https://devofworld.xyz/tools/pet-calorie-calculator/">简体中文</a></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2504}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={a:"cat",w:"4.3",u:"kg",st:"n",fd:"390"}}
+renderVals(){const n=(v)=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
+const S={cat:[{id:'n',k:1.2,name:'Neutered adult'},{id:'i',k:1.4,name:'Intact adult'},{id:'k',k:2.5,name:'Kitten'}],dog:[{id:'n',k:1.6,name:'Neutered adult'},{id:'i',k:1.8,name:'Intact adult'},{id:'y',k:3,name:'Puppy under 4 months'},{id:'k',k:2,name:'Puppy over 4 months'}]},s=this.state;
+const st=S[s.a].find((o)=>o.id===s.st)||S[s.a][0],kg=n(s.w)*(s.u==='lb'?0.45359237:1),R=kg?70*Math.pow(kg,0.75):0,K=R*st.k,fd=n(s.fd);
+const set=(k)=>(ev)=>this.setState({[k]:ev.target.value});
+return{isCat:s.a==='cat',isDog:s.a==='dog',cat:()=>this.setState({a:'cat',st:'n',w:'4.3',u:'kg'}),dog:()=>this.setState({a:'dog',st:'n',w:'12',u:'kg'}),w:s.w,u:s.u,st:st.id,fd:s.fd,setW:set('w'),setU:set('u'),setSt:set('st'),setFd:set('fd'),stages:S[s.a],kcal:Math.round(K)+' kcal',rer:Math.round(R)+' kcal',k:'× '+st.k,g:fd&&K?Math.round(K/fd*100)+' g a day':'Add the label value'}}}
+</script>
+</body>
+</html>
