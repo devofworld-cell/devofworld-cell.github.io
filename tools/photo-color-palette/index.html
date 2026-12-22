@@ -39,7 +39,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2698}}'>
 class Component extends DCLogic {
-constructor(p){super(p);this.state={src:'images/awe-1-en.jpg',c:[["#CAF448", 0.392], ["#423125", 0.222], ["#726C47", 0.177], ["#EC652B", 0.143], ["#BAA89F", 0.055], ["#4B5AEE", 0.01]],m:'Tap a color to copy its code. This sample is an awe!Snap screen.'}}
+constructor(p){super(p);this.state={src:'../../images/awe-1-en.jpg',c:[["#CAF448", 0.392], ["#423125", 0.222], ["#726C47", 0.177], ["#EC652B", 0.143], ["#BAA89F", 0.055], ["#4B5AEE", 0.01]],m:'Tap a color to copy its code. This sample is an awe!Snap screen.'}}
 componentWillUnmount(){if(this.u)URL.revokeObjectURL(this.u)}
 load(f){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=this.group(im);if(this.u)URL.revokeObjectURL(this.u);this.u=u;this.setState({src:u,c,m:'Six colors from your photo. Tap one to copy.'})};im.onerror=()=>{URL.revokeObjectURL(u);this.setState({m:'That file could not be opened. Try a JPG or PNG.'})};im.src=u}
 group(im){const k=96/Math.max(im.naturalWidth,im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data,P=[];for(let i=0;i<d.length;i+=4)if(d[i+3]>127)P.push([d[i],d[i+1],d[i+2]]);if(!P.length)return[['#FFFFFF',1]];
