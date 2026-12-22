@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Color palette from a photo | Devofworld</title>
+<script src="../../support.js"></script>
+<link rel="stylesheet" href="../../site.css">
+<meta name="description" content="Choose a photo and get its six main colors as hex codes. The photo never leaves your device.">
+<link rel="canonical" href="https://en.devofworld.xyz/tools/photo-color-palette/">
+<link rel="alternate" hreflang="en" href="https://en.devofworld.xyz/tools/photo-color-palette/">
+<link rel="alternate" hreflang="zh-Hans" href="https://devofworld.xyz/tools/photo-color-palette/">
+<meta property="og:title" content="Color palette from a photo | Devofworld">
+<meta property="og:description" content="Choose a photo and get its six main colors as hex codes. The photo never leaves your device.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Color palette from a photo", "url": "https://en.devofworld.xyz/tools/photo-color-palette/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://devofworld.xyz/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser."}}, {"@type": "Question", "name": "Can I use the palette commercially?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Colors on their own are not protected in the way a photo is."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Devofworld", "item": "https://en.devofworld.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://en.devofworld.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Color palette from a photo", "item": "https://en.devofworld.xyz/tools/photo-color-palette/"}]}]}</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r ">
+<header class="hd"><a class="logo" href="../../" aria-label="Devofworld"><svg viewBox="0 0 26 17" aria-hidden="true"><path d="M5 14a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M0 15.6h26" stroke="currentColor" stroke-width="2.6"/></svg>Devofworld</a>
+<nav aria-label="Main"><a href="../../">Apps</a><a href="../" class="on" aria-current="page">Tools</a><a href="../../blog/">Blog</a></nav>
+<a href="https://devofworld.xyz/tools/photo-color-palette/" lang="zh-Hans">中文</a></header><ol class="crumb" aria-label="Breadcrumb"><li><a href="../../">Devofworld</a></li><li><a href="../">Tools</a></li><li aria-current="page">Color palette from a photo</li></ol><main><div class="ph"><h1 class="d2">Color palette from a photo</h1><p class="lead">Choose a photo and get its six main colors as hex codes. The photo never leaves your device.</p></div>
+<section class="tool t-awe" aria-label="Color palette from a photo"><div class="tg"><div style="display: grid; gap: 24px"><div class="sw"><sc-for list="{{ sw }}" as="c" hint-placeholder-count="6"><button type="button" style="{{ c.s }}" onClick="{{ c.copy }}" aria-label="{{ c.l }}"><span>{{ c.h }}</span></button></sc-for></div><div class="row"><label class="btn file" style="font-size: 18px; color: #111">Choose a photo<input type="file" accept="image/*" onChange="{{ pick }}"></label><span aria-live="polite" style="font-weight: 600">{{ msg }}</span></div></div><div><img src="{{ src }}" alt="The photo being sampled" style="max-height: 620px; width: auto; margin: 0 auto"></div></div></section>
+<section class="sec"><div class="split"><h2 class="d2">How the colors are chosen</h2><div class="how"><p class="fml">Shrink the photo, group similar colors, average each group</p><p>The photo is shrunk to a small grid of pixels, then similar colors are grouped until six groups remain. Each swatch is the average of its group, and its width shows how much of the photo it covers.</p><p>Small bright details can disappear into larger groups. If the color you love is a tiny one, crop closer and try again.</p><p>Read next: <a class="u" href="../../blog/design-reference-library/">How to build a design reference library you will actually open again</a></p></div></div></section>
+<section class="cta t-awe"><a href="../../apps/awesnap/"><img class="ic" src="../../images/awe-icon.png" width="512" height="512" alt="awe!Snap app icon"></a><div><h2 class="d3">Keep the photo, the place and the reason.</h2><p style="margin-top: 8px"><a class="u" href="../../apps/awesnap/">awe!Snap</a>, idea box for designers</p></div><div class="getw"><div class="get"><a href="https://apps.apple.com/us/app/awe-snap-designers-idea-box/id6843598546"><img src="../../images/as-white-en.png" alt="Download on the App Store"></a></div></div></section>
+<section class="sec" style="--line: #9FB2BC"><div class="split"><h2 class="d2">Questions</h2><div class="faq"><details open><summary>Is my photo uploaded?</summary><p>No. Everything runs in your browser.</p></details><details><summary>Can I use the palette commercially?</summary><p>Yes. Colors on their own are not protected in the way a photo is.</p></details></div></div></section></main><footer class="ft"><div class="g"><div><a class="logo" href="../../"><svg viewBox="0 0 26 17" aria-hidden="true"><path d="M5 14a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M0 15.6h26" stroke="currentColor" stroke-width="2.6"/></svg>Devofworld</a><p style="max-width: 22em; margin-top: 8px">Small, well-made apps from one independent developer.</p><a class="u" href="mailto:devofworld@outlook.com" style="margin-top: 14px">devofworld@outlook.com</a></div>
+<div><h2>Apps</h2><ul><li><a href="../../apps/kokoi/">kokoi</a></li><li><a href="../../apps/momopie/">momoPie</a></li><li><a href="../../apps/littlebig/">littleBig</a></li><li><a href="../../apps/awesnap/">awe!Snap</a></li></ul></div>
+<div><h2>Tools</h2><ul><li><a href="../stock-average-cost-calculator/">Average cost</a></li><li><a href="../pet-calorie-calculator/">Pet calories</a></li><li><a href="../subscription-cost-calculator/">Subscriptions</a></li><li><a href="./">Photo palette</a></li></ul></div>
+<div><h2>Blog</h2><ul><li><a href="../../blog/how-to-calculate-average-stock-cost/">Average cost</a></li><li><a href="../../blog/how-to-weigh-a-cat-at-home/">Weighing a cat</a></li><li><a href="../../blog/cancel-free-trial-before-renewal/">Free trials</a></li><li><a href="../../blog/design-reference-library/">Reference library</a></li></ul></div></div>
+<div class="b"><span>Operated by Quanyao Architectural Consulting (Haikou) Co., Ltd.</span><a class="u" href="https://beian.miit.gov.cn/">京ICP备2026051887号-1</a><a class="u" href="https://devofworld.xyz/tools/photo-color-palette/">简体中文</a></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2698}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={src:'images/awe-1-en.jpg',c:[["#CAF448", 0.392], ["#423125", 0.222], ["#726C47", 0.177], ["#EC652B", 0.143], ["#BAA89F", 0.055], ["#4B5AEE", 0.01]],m:'Tap a color to copy its code. This sample is an awe!Snap screen.'}}
+componentWillUnmount(){if(this.u)URL.revokeObjectURL(this.u)}
+load(f){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=this.group(im);if(this.u)URL.revokeObjectURL(this.u);this.u=u;this.setState({src:u,c,m:'Six colors from your photo. Tap one to copy.'})};im.onerror=()=>{URL.revokeObjectURL(u);this.setState({m:'That file could not be opened. Try a JPG or PNG.'})};im.src=u}
+group(im){const k=96/Math.max(im.naturalWidth,im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data,P=[];for(let i=0;i<d.length;i+=4)if(d[i+3]>127)P.push([d[i],d[i+1],d[i+2]]);if(!P.length)return[['#FFFFFF',1]];
+const D=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;let C=[P[0]];while(C.length<6){let best=P[0],bd=-1;for(const p of P){const m=Math.min(...C.map((c)=>D(p,c)));if(m>bd){bd=m;best=p}}C.push(best)}
+let N=[];for(let t=0;t<14;t++){const S=C.map(()=>[0,0,0,0]);for(const p of P){let b=0,m=1e9;C.forEach((c,i)=>{const q=D(p,c);if(q<m){m=q;b=i}});S[b][0]+=p[0];S[b][1]+=p[1];S[b][2]+=p[2];S[b][3]++}C=S.map((s,i)=>s[3]?[s[0]/s[3],s[1]/s[3],s[2]/s[3]]:C[i]);N=S.map((s)=>s[3])}
+return C.map((c,i)=>['#'+c.map((v)=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase(),N[i]/P.length]).filter((c)=>c[1]>0).sort((a,b)=>b[1]-a[1])}
+renderVals(){const lum=(h)=>{const v=[1,3,5].map((i)=>parseInt(h.substr(i,2),16)/255).map((q)=>q<=.03928?q/12.92:((q+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+return{src:this.state.src,msg:this.state.m,pick:(ev)=>this.load(ev.target.files&&ev.target.files[0]),sw:this.state.c.map(([h,p])=>({h,l:'Copy'+' '+h,s:{background:h,color:lum(h)>.18?'#000':'#fff',flex:Math.max(p,.05)+' 1 44px'},copy:()=>{const ok=()=>this.setState({m:'Copied #'.replace('#',h)});try{const r=navigator.clipboard.writeText(h);r&&r.then?r.then(ok,()=>this.setState({m:h})):ok()}catch(_){this.setState({m:h})}}}))}}}
+</script>
+</body>
+</html>

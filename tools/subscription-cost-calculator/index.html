@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Subscription cost calculator | Devofworld</title>
+<script src="../../support.js"></script>
+<link rel="stylesheet" href="../../site.css">
+<meta name="description" content="List what you pay for, weekly, monthly or yearly. See one honest total and which one costs the most.">
+<link rel="canonical" href="https://en.devofworld.xyz/tools/subscription-cost-calculator/">
+<link rel="alternate" hreflang="en" href="https://en.devofworld.xyz/tools/subscription-cost-calculator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://devofworld.xyz/tools/subscription-cost-calculator/">
+<meta property="og:title" content="Subscription cost calculator | Devofworld">
+<meta property="og:description" content="List what you pay for, weekly, monthly or yearly. See one honest total and which one costs the most.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Subscription cost calculator", "url": "https://en.devofworld.xyz/tools/subscription-cost-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://devofworld.xyz/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is yearly always cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you keep using it. Divide the yearly price by the monthly price: that is how many months you need before yearly wins."}}, {"@type": "Question", "name": "Which one should I cancel first?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the most expensive thing you have not opened this month."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Devofworld", "item": "https://en.devofworld.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://en.devofworld.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Subscription cost calculator", "item": "https://en.devofworld.xyz/tools/subscription-cost-calculator/"}]}]}</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;family=Schibsted+Grotesk:wght@400..700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r ">
+<header class="hd"><a class="logo" href="../../" aria-label="Devofworld"><svg viewBox="0 0 26 17" aria-hidden="true"><path d="M5 14a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M0 15.6h26" stroke="currentColor" stroke-width="2.6"/></svg>Devofworld</a>
+<nav aria-label="Main"><a href="../../">Apps</a><a href="../" class="on" aria-current="page">Tools</a><a href="../../blog/">Blog</a></nav>
+<a href="https://devofworld.xyz/tools/subscription-cost-calculator/" lang="zh-Hans">中文</a></header><ol class="crumb" aria-label="Breadcrumb"><li><a href="../../">Devofworld</a></li><li><a href="../">Tools</a></li><li aria-current="page">Subscription cost calculator</li></ol><main><div class="ph"><h1 class="d2">Subscription cost calculator</h1><p class="lead">List what you pay for, weekly, monthly or yearly. See one honest total and which one costs the most.</p></div>
+<section class="tool t-lb" aria-label="Subscription cost calculator"><div class="tg"><div><sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><div class="rowi s"><label>Subscription<input value="{{ r.n }}" onChange="{{ r.setN }}"></label><label>Price<input inputmode="decimal" value="{{ r.p }}" onChange="{{ r.setP }}"></label><label>Billed<select value="{{ r.c }}" onChange="{{ r.setC }}"><option value="52">Weekly</option><option value="12">Monthly</option><option value="1">Yearly</option></select></label><button class="x" type="button" aria-label="Remove" onClick="{{ r.del }}">×</button></div></sc-for><div style="padding: 14px 0; border-top: 1px solid var(--line)"><button class="ghost" type="button" onClick="{{ add }}">Add a subscription</button></div></div>
+<div class="res" aria-live="polite"><p class="lab">Per year</p><div class="big">{{ yr }}</div><p class="d3">{{ mo }}</p><div style="display: grid; gap: 14px; margin-top: 12px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="4"><div><div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>{{ b.n }}</span><span style="font-weight: 600">{{ b.v }}</span></div><div style="{{ b.s }}"></div></div></sc-for></div></div></div></section>
+<section class="sec"><div class="split"><h2 class="d2">How the total is worked out</h2><div class="how"><p class="fml">Monthly cost = (weekly × 52 + monthly × 12 + yearly) ÷ 12</p><p>Every price is converted to a year first: weekly × 52, monthly × 12, yearly × 1. The monthly figure is the yearly total divided by 12, so a weekly plan is not undercounted as four payments a month.</p><p>Read next: <a class="u" href="../../blog/cancel-free-trial-before-renewal/">How to cancel a free trial before it charges you</a></p></div></div></section>
+<section class="cta t-lb"><a href="../../apps/littlebig/"><img class="ic" src="../../images/lb-icon.png" width="512" height="512" alt="littleBig app icon"></a><div><h2 class="d3">Get told before the next one renews.</h2><p style="margin-top: 8px"><a class="u" href="../../apps/littlebig/">littleBig</a>, private reminders for people and subscriptions</p></div><div class="getw"><div class="get"><a href="https://apps.apple.com/us/app/littlebig-private-matters/id6777414936"><img src="../../images/as-black-en.png" alt="Download on the App Store"></a></div></div></section>
+<section class="sec" style="--line: #9FB2BC"><div class="split"><h2 class="d2">Questions</h2><div class="faq"><details open><summary>Is yearly always cheaper?</summary><p>Only if you keep using it. Divide the yearly price by the monthly price: that is how many months you need before yearly wins.</p></details><details><summary>Which one should I cancel first?</summary><p>Start with the most expensive thing you have not opened this month.</p></details></div></div></section></main><footer class="ft"><div class="g"><div><a class="logo" href="../../"><svg viewBox="0 0 26 17" aria-hidden="true"><path d="M5 14a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M0 15.6h26" stroke="currentColor" stroke-width="2.6"/></svg>Devofworld</a><p style="max-width: 22em; margin-top: 8px">Small, well-made apps from one independent developer.</p><a class="u" href="mailto:devofworld@outlook.com" style="margin-top: 14px">devofworld@outlook.com</a></div>
+<div><h2>Apps</h2><ul><li><a href="../../apps/kokoi/">kokoi</a></li><li><a href="../../apps/momopie/">momoPie</a></li><li><a href="../../apps/littlebig/">littleBig</a></li><li><a href="../../apps/awesnap/">awe!Snap</a></li></ul></div>
+<div><h2>Tools</h2><ul><li><a href="../stock-average-cost-calculator/">Average cost</a></li><li><a href="../pet-calorie-calculator/">Pet calories</a></li><li><a href="./">Subscriptions</a></li><li><a href="../photo-color-palette/">Photo palette</a></li></ul></div>
+<div><h2>Blog</h2><ul><li><a href="../../blog/how-to-calculate-average-stock-cost/">Average cost</a></li><li><a href="../../blog/how-to-weigh-a-cat-at-home/">Weighing a cat</a></li><li><a href="../../blog/cancel-free-trial-before-renewal/">Free trials</a></li><li><a href="../../blog/design-reference-library/">Reference library</a></li></ul></div></div>
+<div class="b"><span>Operated by Quanyao Architectural Consulting (Haikou) Co., Ltd.</span><a class="u" href="https://beian.miit.gov.cn/">京ICP备2026051887号-1</a><a class="u" href="https://devofworld.xyz/tools/subscription-cost-calculator/">简体中文</a></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2528}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={rows:[{n:'Video',p:'15.49',c:'12'},{n:'Music',p:'11.99',c:'12'},{n:'Cloud storage',p:'9.99',c:'12'},{n:'Fitness app',p:'4.99',c:'52'}]}}
+renderVals(){const n=(v)=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
+const fm=(v)=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),R=this.state.rows;
+const upd=(i,k)=>(ev)=>{const v=ev.target.value;this.setState((o)=>({rows:o.rows.map((r,j)=>j===i?{...r,[k]:v}:r)}))};
+const L=R.map((r)=>({n:r.n||'Unnamed',y:n(r.p)*Number(r.c)})),T=L.reduce((a,b)=>a+b.y,0),M=Math.max(1,...L.map((b)=>b.y));
+return{yr:fm(T),mo:'# a month'.replace('#',fm(T/12)),bars:[...L].sort((a,b)=>b.y-a.y).map((b)=>({n:b.n,v:fm(b.y),s:{height:10,marginTop:6,background:'#0B7A55',width:Math.max(1,b.y/M*100)+'%'}})),
+add:()=>this.setState((o)=>({rows:[...o.rows,{n:'',p:'',c:'12'}]})),
+rows:R.map((r,i)=>({...r,setN:upd(i,'n'),setP:upd(i,'p'),setC:upd(i,'c'),del:()=>this.setState((o)=>({rows:o.rows.length>1?o.rows.filter((_,j)=>j!==i):o.rows}))}))}}}
+</script>
+</body>
+</html>

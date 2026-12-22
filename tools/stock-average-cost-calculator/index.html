@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Stock average cost calculator | Devofworld</title>
+<script src="../../support.js"></script>
+<link rel="stylesheet" href="../../site.css">
+<meta name="description" content="Add each purchase with its fee. You get your average cost per share, and how many more shares it takes to reach a target.">
+<link rel="canonical" href="https://en.devofworld.xyz/tools/stock-average-cost-calculator/">
+<link rel="alternate" hreflang="en" href="https://en.devofworld.xyz/tools/stock-average-cost-calculator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://devofworld.xyz/tools/stock-average-cost-calculator/">
+<meta property="og:title" content="Stock average cost calculator | Devofworld">
+<meta property="og:description" content="Add each purchase with its fee. You get your average cost per share, and how many more shares it takes to reach a target.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Stock average cost calculator", "url": "https://en.devofworld.xyz/tools/stock-average-cost-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://devofworld.xyz/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this include selling?", "acceptedAnswer": {"@type": "Answer", "text": "Not here. Selling leaves the average cost of your remaining shares unchanged but lowers the diluted cost if you sold at a profit. kokoi tracks both."}}, {"@type": "Question", "name": "Is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. The numbers stay in this page and disappear when you close it."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Devofworld", "item": "https://en.devofworld.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://en.devofworld.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Stock average cost calculator", "item": "https://en.devofworld.xyz/tools/stock-average-cost-calculator/"}]}]}</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;family=Inter+Tight:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r ">
+<header class="hd"><a class="logo" href="../../" aria-label="Devofworld"><svg viewBox="0 0 26 17" aria-hidden="true"><path d="M5 14a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M0 15.6h26" stroke="currentColor" stroke-width="2.6"/></svg>Devofworld</a>
+<nav aria-label="Main"><a href="../../">Apps</a><a href="../" class="on" aria-current="page">Tools</a><a href="../../blog/">Blog</a></nav>
+<a href="https://devofworld.xyz/tools/stock-average-cost-calculator/" lang="zh-Hans">中文</a></header><ol class="crumb" aria-label="Breadcrumb"><li><a href="../../">Devofworld</a></li><li><a href="../">Tools</a></li><li aria-current="page">Stock average cost calculator</li></ol><main><div class="ph"><h1 class="d2">Stock average cost calculator</h1><p class="lead">Add each purchase with its fee. You get your average cost per share, and how many more shares it takes to reach a target.</p></div>
+<section class="tool t-kokoi" aria-label="Stock average cost calculator"><div class="tg"><div><sc-for list="{{ lots }}" as="r" hint-placeholder-count="2"><div class="rowi"><label>Shares<input inputmode="decimal" value="{{ r.q }}" onChange="{{ r.setQ }}"></label><label>Price<input inputmode="decimal" value="{{ r.p }}" onChange="{{ r.setP }}"></label><label>Fee<input inputmode="decimal" value="{{ r.f }}" onChange="{{ r.setF }}"></label><button class="x" type="button" aria-label="Remove this purchase" onClick="{{ r.del }}">×</button></div></sc-for>
+<div style="padding: 14px 0 36px; border-top: 1px solid var(--line)"><button class="ghost" type="button" onClick="{{ add }}">Add a purchase</button></div>
+<h2 class="d3" style="margin-bottom: 16px">How many more shares to reach a target?</h2><div class="rowi" style="grid-template-columns: 1fr 1fr; border-top: 0; padding: 0"><label>Target average<input inputmode="decimal" value="{{ t }}" onChange="{{ setT }}"></label><label>Next price<input inputmode="decimal" value="{{ x }}" onChange="{{ setX }}"></label></div><p aria-live="polite" style="margin-top: 16px; font-size: 20px; font-weight: 600">{{ plan }}</p></div>
+<div class="res" aria-live="polite"><p class="lab">Average cost per share</p><div class="big grad">{{ avg }}</div><dl class="fx"><dt>Shares held</dt><dd>{{ q }}</dd><dt>Total spent</dt><dd>{{ c }}</dd><dt>Fees included</dt><dd>{{ f }}</dd></dl></div></div></section>
+<section class="sec"><div class="split"><h2 class="d2">How average cost is calculated</h2><div class="how"><p class="fml">Average cost = (price × shares + fees, for every buy) ÷ total shares</p><p>Add up everything you spent, including fees, and divide by the number of shares you hold. A simple average of the prices is wrong unless every purchase was the same size.</p><p>To reach a target average, the number of shares to buy at the next price is: (total cost − target × shares) ÷ (target − next price). The target has to sit between your current average and the next price.</p><p>Read next: <a class="u" href="../../blog/how-to-calculate-average-stock-cost/">How to work out your average cost after buying more shares</a></p></div></div></section>
+<section class="cta t-kokoi"><a href="../../apps/kokoi/"><img class="ic" src="../../images/kokoi-icon.png" width="512" height="512" alt="kokoi app icon"></a><div><h2 class="d3">Keep the running cost, not just today’s.</h2><p style="margin-top: 8px"><a class="u" href="../../apps/kokoi/">kokoi</a>, stock average cost calculator</p></div><div class="getw"><div class="get"><a href="https://apps.apple.com/us/app/kokoi/id6760959496"><img src="../../images/as-white-en.png" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=com.kokoi.stockcost"><img src="../../images/gp-en.png" alt="Get it on Google Play"></a></div></div></section>
+<section class="sec" style="--line: #9FB2BC"><div class="split"><h2 class="d2">Questions</h2><div class="faq"><details open><summary>Does this include selling?</summary><p>Not here. Selling leaves the average cost of your remaining shares unchanged but lowers the diluted cost if you sold at a profit. kokoi tracks both.</p></details><details><summary>Is my data saved?</summary><p>No. The numbers stay in this page and disappear when you close it.</p></details></div></div></section></main><footer class="ft"><div class="g"><div><a class="logo" href="../../"><svg viewBox="0 0 26 17" aria-hidden="true"><path d="M5 14a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M0 15.6h26" stroke="currentColor" stroke-width="2.6"/></svg>Devofworld</a><p style="max-width: 22em; margin-top: 8px">Small, well-made apps from one independent developer.</p><a class="u" href="mailto:devofworld@outlook.com" style="margin-top: 14px">devofworld@outlook.com</a></div>
+<div><h2>Apps</h2><ul><li><a href="../../apps/kokoi/">kokoi</a></li><li><a href="../../apps/momopie/">momoPie</a></li><li><a href="../../apps/littlebig/">littleBig</a></li><li><a href="../../apps/awesnap/">awe!Snap</a></li></ul></div>
+<div><h2>Tools</h2><ul><li><a href="./">Average cost</a></li><li><a href="../pet-calorie-calculator/">Pet calories</a></li><li><a href="../subscription-cost-calculator/">Subscriptions</a></li><li><a href="../photo-color-palette/">Photo palette</a></li></ul></div>
+<div><h2>Blog</h2><ul><li><a href="../../blog/how-to-calculate-average-stock-cost/">Average cost</a></li><li><a href="../../blog/how-to-weigh-a-cat-at-home/">Weighing a cat</a></li><li><a href="../../blog/cancel-free-trial-before-renewal/">Free trials</a></li><li><a href="../../blog/design-reference-library/">Reference library</a></li></ul></div></div>
+<div class="b"><span>Operated by Quanyao Architectural Consulting (Haikou) Co., Ltd.</span><a class="u" href="https://beian.miit.gov.cn/">京ICP备2026051887号-1</a><a class="u" href="https://devofworld.xyz/tools/stock-average-cost-calculator/">简体中文</a></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2586}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={lots:[{q:'100',p:'50',f:'5'},{q:'300',p:'40',f:'5'}],t:'41.5',x:'38'}}
+renderVals(){const n=(v)=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
+const s=this.state,fm=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const upd=(i,k)=>(ev)=>{const v=ev.target.value;this.setState((o)=>({lots:o.lots.map((r,j)=>j===i?{...r,[k]:v}:r)}))};
+let Q=0,C=0,F=0;s.lots.forEach((r)=>{Q+=n(r.q);C+=n(r.q)*n(r.p)+n(r.f);F+=n(r.f)});
+const avg=Q?C/Q:0,t=n(s.t),x=n(s.x);let plan='Choose a target between your current average and the next price.';
+if(Q&&t&&x&&((x<t&&t<avg)||(x>t&&t>avg))){const m=Math.ceil((C-t*Q)/(t-x)-1e-9);plan='Buy # more shares, about $ before fees.'.replace('#',fm(m,0)).replace('$',fm(m*x,2))}
+return{avg:Q?fm(avg,4).replace(/(\.\d\d\d*?)0+$/,'$1'):'0',q:fm(Q,0),c:fm(C,2),f:fm(F,2),t:s.t,x:s.x,plan,setT:(ev)=>this.setState({t:ev.target.value}),setX:(ev)=>this.setState({x:ev.target.value}),
+add:()=>this.setState((o)=>({lots:[...o.lots,{q:'',p:'',f:''}]})),
+lots:s.lots.map((r,i)=>({...r,setQ:upd(i,'q'),setP:upd(i,'p'),setF:upd(i,'f'),del:()=>this.setState((o)=>({lots:o.lots.length>1?o.lots.filter((_,j)=>j!==i):o.lots}))}))}}}
+</script>
+</body>
+</html>
