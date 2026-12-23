@@ -13,14 +13,15 @@
     yes:'Allow analytics',no:'Essential only',settings:'Privacy settings',learn:'How Google processes data',gpc:'Your browser has enabled a privacy preference; optional analytics will stay off.'
   };
   let choice=null,started=false,toolUsed=false;
-  try{choice=localStorage.getItem(KEY)}catch(_){}
+  const readChoice=()=>{try{return localStorage.getItem(KEY)}catch(_){return null}};
+  choice=readChoice();
   const gpc=navigator.globalPrivacyControl===true;
   const cleanPage=()=>location.origin+location.pathname;
   const cleanRef=()=>{try{return document.referrer?new URL(document.referrer).origin+'/':''}catch(_){return ''}};
   const config={send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,allow_enhanced_conversions:false,page_location:cleanPage(),page_referrer:cleanRef()};
   const consent=(granted)=>({analytics_storage:granted?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   function event(name,params={}){
-    if(choice!=='yes'||gpc||!started)return;
+    if(!syncChoice()||!started)return;
     window.gtag('event',name,{page_location:cleanPage(),page_referrer:cleanRef(),site_language:zh?'zh-Hans':'en',...params});
   }
   function start(){
@@ -37,8 +38,8 @@
     const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(tag);
   }
   function disable(){
-    if(started)window.gtag('consent','update',consent(false));
     window['ga-disable-'+ID]=true;
+    if(started)window.gtag('consent','update',consent(false));
     for(const item of document.cookie.split(';')){
       const name=item.split('=')[0].trim();
       if(name==='_ga'||name.startsWith('_ga_')){
@@ -50,14 +51,14 @@
   const tool=location.pathname.match(/^\/tools\/(stock-average-cost-calculator|pet-calorie-calculator|subscription-cost-calculator|photo-color-palette)\/?$/)?.[1];
   const ids={'6760959496':'kokoi','6780344320':'momopie','6777414936':'littlebig','6843598546':'awesnap'};
   function markTool(e){
-    if(choice!=='yes'||gpc||!tool||toolUsed||!e.target.closest('.tool'))return;
+    if(!syncChoice()||!tool||toolUsed||!e.target.closest('.tool'))return;
     if(e.type==='change'||e.target.closest('button')){toolUsed=true;event('tool_use',{tool_name:tool})}
   }
   document.addEventListener('change',markTool,true);
   document.addEventListener('click',e=>{
     if(e.target.closest('[data-dw-privacy]')){show();return}
     markTool(e);
-    if(choice!=='yes'||gpc)return;
+    if(!syncChoice())return;
     const a=e.target.closest('a[href]');if(!a)return;
     let u;try{u=new URL(a.href)}catch(_){return}
     let app=null,store=null;
@@ -65,11 +66,26 @@
     if(u.hostname==='play.google.com'&&u.searchParams.get('id')==='com.kokoi.stockcost'){app='kokoi';store='google_play'}
     if(app&&store)event('app_download_click',{app_name:app,store});
   },true);
+  // Consent is authoritative in same-origin storage, including other open tabs.
+  // Recheck before each event: a storage event can arrive after a click or resume.
+  function syncChoice(){
+    const next=gpc?'no':readChoice();
+    if(next!==choice){
+      choice=next;
+      if(choice==='yes'){
+        if(started){window['ga-disable-'+ID]=false;window.gtag('consent','update',consent(true));event('page_view')}else start()
+      }else disable();
+      if(choice==='yes'||choice==='no')document.getElementById('dw-consent-panel')?.remove();
+    }
+    return choice==='yes'&&!gpc;
+  }
+  window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){syncChoice();if(choice===null&&!gpc)show()}});
+  function resume(){syncChoice();if(choice===null&&!gpc)show()}
+  window.addEventListener('pageshow',resume);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resume()});
   function set(v){
-    choice=v;try{localStorage.setItem(KEY,v)}catch(_){}
-    if(v==='yes'&&!gpc){
-      if(started){window['ga-disable-'+ID]=false;window.gtag('consent','update',consent(true));event('page_view')}else start()
-    }else disable();
+    try{localStorage.setItem(KEY,v)}catch(_){}
+    if(!syncChoice())disable();
     document.getElementById('dw-consent-panel')?.remove();
   }
   function button(label,v){
@@ -88,5 +104,6 @@
   }
   if(gpc){choice='no';disable()}
   else if(choice==='yes')start();
-  else if(choice!=='no')show();
+  else if(choice==='no')disable();
+  else{window['ga-disable-'+ID]=true;show()}
 })();
