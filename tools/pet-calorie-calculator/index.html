@@ -31,7 +31,7 @@ body{margin:0}
 <section class="tool t-momo" aria-label="Cat and dog calorie calculator"><div class="tg"><div style="display: grid; gap: 24px"><div class="row" role="group" aria-label="Animal"><button class="ghost" type="button" aria-pressed="{{ isCat }}" onClick="{{ cat }}">Cat</button><button class="ghost" type="button" aria-pressed="{{ isDog }}" onClick="{{ dog }}">Dog</button></div>
 <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px"><label>Weight<input inputmode="decimal" value="{{ w }}" onChange="{{ setW }}"></label><label>Unit<select value="{{ u }}" onChange="{{ setU }}"><option value="kg">kg</option><option value="lb">lb</option></select></label></div>
 <label>Life stage<select value="{{ st }}" onChange="{{ setSt }}"><sc-for list="{{ stages }}" as="o" hint-placeholder-count="4"><option value="{{ o.id }}">{{ o.name }}</option></sc-for></select></label>
-<label>Calories in your food, kcal per 100 g (on the label)<input inputmode="decimal" value="{{ fd }}" onChange="{{ setFd }}"></label></div>
+<div style="display: grid; gap: 8px"><div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px"><label>Food calories<input inputmode="decimal" value="{{ fd }}" onChange="{{ setFd }}" placeholder="Enter label value" aria-describedby="food-unit-help"></label><label>Label unit<select value="{{ fu }}" onChange="{{ setFu }}" aria-describedby="food-unit-help"><option value="">Choose unit</option><option value="kg">kcal/kg</option><option value="100g">kcal/100 g</option></select></label></div><p id="food-unit-help" class="sm mut">Match the unit on your food label: 3,900 kcal/kg = 390 kcal/100 g. Do not enter kcal per cup or can. Changing units clears the value.</p></div></div>
 <div class="res" aria-live="polite"><p class="lab">Estimated daily calories</p><div class="big">{{ kcal }}</div><dl class="fx"><dt>That much food</dt><dd>{{ g }}</dd><dt>Resting energy</dt><dd>{{ rer }}</dd><dt>Life stage factor</dt><dd>{{ k }}</dd></dl><p class="sm mut">An estimate, not veterinary advice. Pregnant, very young, overweight or ill animals need a plan from a vet.</p></div></div></section>
 <section class="sec"><div class="split"><h2 class="d2">How the estimate works</h2><div class="how"><p class="fml">Daily calories = 70 × kg^0.75 × life stage factor</p><p>Vets start with resting energy: 70 × body weight in kilograms to the power of 0.75. That is roughly what the body uses at rest.</p><p>Resting energy is then multiplied by a factor for life stage. A neutered adult cat uses about 1.2, a neutered adult dog about 1.6. Individual animals can need noticeably more or less, so treat the result as a starting point and follow the scale.</p><p>Read next: <a class="u" href="../../blog/how-to-weigh-a-cat-at-home/">How to weigh a cat at home, and when a small change matters</a></p></div></div></section>
 <section class="cta t-momo"><a href="../../apps/momopie/"><img class="ic" src="../../images/momo-icon.png" width="512" height="512" alt="momoPie app icon"></a><div><h2 class="d3">Log meals and watch the weight line.</h2><p style="margin-top: 8px"><a class="u" href="../../apps/momopie/">momoPie</a>, pet care tracker</p></div><div class="getw"><div class="get"><a href="https://apps.apple.com/us/app/momopie-pet-care-tracker/id6780344320"><img src="../../images/as-black-en.png" alt="Download on the App Store"></a></div></div></section>
@@ -44,12 +44,16 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2504}}'>
 class Component extends DCLogic {
-constructor(p){super(p);this.state={a:"cat",w:"4.3",u:"kg",st:"n",fd:"390"}}
+constructor(p){super(p);this.state={a:"cat",w:"4.3",u:"kg",st:"n",fd:"",fu:""}}
 renderVals(){const n=(v)=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
 const S={cat:[{id:'n',k:1.2,name:'Neutered adult'},{id:'i',k:1.4,name:'Intact adult'},{id:'k',k:2.5,name:'Kitten'}],dog:[{id:'n',k:1.6,name:'Neutered adult'},{id:'i',k:1.8,name:'Intact adult'},{id:'y',k:3,name:'Puppy under 4 months'},{id:'k',k:2,name:'Puppy over 4 months'}]},s=this.state;
-const st=S[s.a].find((o)=>o.id===s.st)||S[s.a][0],kg=n(s.w)*(s.u==='lb'?0.45359237:1),R=kg?70*Math.pow(kg,0.75):0,K=R*st.k,fd=n(s.fd);
+const st=S[s.a].find((o)=>o.id===s.st)||S[s.a][0],kg=n(s.w)*(s.u==='lb'?0.45359237:1),R=kg?70*Math.pow(kg,0.75):0,K=R*st.k;
+const raw=String(s.fd).trim();
+const value=/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(raw)?Number(raw.replace(/,/g,'')):0;
+const density=s.fu==='kg'?value/10:s.fu==='100g'?value:0;
+const fd=Number.isFinite(density)&&density>0&&density<=1000?density:0;
 const set=(k)=>(ev)=>this.setState({[k]:ev.target.value});
-return{isCat:s.a==='cat',isDog:s.a==='dog',cat:()=>this.setState({a:'cat',st:'n',w:'4.3',u:'kg'}),dog:()=>this.setState({a:'dog',st:'n',w:'12',u:'kg'}),w:s.w,u:s.u,st:st.id,fd:s.fd,setW:set('w'),setU:set('u'),setSt:set('st'),setFd:set('fd'),stages:S[s.a],kcal:Math.round(K)+' kcal',rer:Math.round(R)+' kcal',k:'× '+st.k,g:fd&&K?Math.round(K/fd*100)+' g a day':'Add the label value'}}}
+return{isCat:s.a==='cat',isDog:s.a==='dog',cat:()=>this.setState({a:'cat',st:'n',w:'4.3',u:'kg',fd:'',fu:''}),dog:()=>this.setState({a:'dog',st:'n',w:'12',u:'kg',fd:'',fu:''}),w:s.w,u:s.u,st:st.id,fd:s.fd,fu:s.fu,setFu:(ev)=>this.setState({fu:ev.target.value,fd:''}),setW:set('w'),setU:set('u'),setSt:set('st'),setFd:set('fd'),stages:S[s.a],kcal:Math.round(K)+' kcal',rer:Math.round(R)+' kcal',k:'× '+st.k,g:fd&&K?Math.round(K/fd*100)+' g a day':(s.fd&&s.fu?'Check the label value and unit':'Enter the label value and unit')}}}
 </script>
 </body>
 </html>
