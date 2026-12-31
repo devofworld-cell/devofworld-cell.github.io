@@ -51,11 +51,11 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2528}}'>
 class Component extends DCLogic {
 constructor(p){super(p);this.state={rows:[{n:'Video',p:'15.49',c:'12'},{n:'Music',p:'11.99',c:'12'},{n:'Cloud storage',p:'9.99',c:'12'},{n:'Fitness app',p:'4.99',c:'52'}]}}
-renderVals(){const n=(v)=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
+renderVals(){const n=(v)=>{let t=String(v).trim();if(t.startsWith('$'))t=t.slice(1).trim();if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(t))return null;const x=Number(t.replace(/,/g,''));return Number.isFinite(x)&&x>=0?x:null};
 const fm=(v)=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),R=this.state.rows;
 const upd=(i,k)=>(ev)=>{const v=ev.target.value;this.setState((o)=>({rows:o.rows.map((r,j)=>j===i?{...r,[k]:v}:r)}))};
-const L=R.map((r)=>({n:r.n||'Unnamed',y:n(r.p)*Number(r.c)})),T=L.reduce((a,b)=>a+b.y,0),M=Math.max(1,...L.map((b)=>b.y));
-return{yr:fm(T),mo:'# a month'.replace('#',fm(T/12)),bars:[...L].sort((a,b)=>b.y-a.y).map((b)=>({n:b.n,v:fm(b.y),s:{height:10,marginTop:6,background:'#0B7A55',width:Math.max(1,b.y/M*100)+'%'}})),
+let invalid=false;const L=[];for(const r of R){if(!String(r.n).trim()&&!String(r.p).trim())continue;const v=n(r.p),y=v===null?NaN:v*Number(r.c);if(v===null||!Number.isFinite(y)){invalid=true;continue}L.push({n:r.n||'Unnamed',y})}const T=L.reduce((a,b)=>a+b.y,0),M=Math.max(1,...L.map((b)=>b.y));if(!Number.isFinite(T))invalid=true;
+return{yr:invalid?'—':fm(T),mo:invalid?'Enter a valid nonnegative price for each started row. Use 1200.00 or 1,200.00.':'# a month'.replace('#',fm(T/12)),bars:(invalid?[]:[...L]).sort((a,b)=>b.y-a.y).map((b)=>({n:b.n,v:fm(b.y),s:{height:10,marginTop:6,background:'#0B7A55',width:Math.max(0,b.y/M*100)+'%'}})),
 add:()=>this.setState((o)=>({rows:[...o.rows,{n:'',p:'',c:'12'}]})),
 rows:R.map((r,i)=>({...r,setN:upd(i,'n'),setP:upd(i,'p'),setC:upd(i,'c'),del:()=>this.setState((o)=>({rows:o.rows.length>1?o.rows.filter((_,j)=>j!==i):o.rows}))}))}}}
 </script>
