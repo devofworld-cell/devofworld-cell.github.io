@@ -60,7 +60,7 @@ let Q=0,C=0,F=0,invalid=false;s.lots.forEach((r)=>{const q=n(r.q),p=n(r.p),fee=S
 const avg=Q?C/Q:0,t=n(s.t),x=n(s.x);let plan='Choose a target between your current average and the next price.';
 if(!invalid&&Q&&t&&x&&((x<t&&t<avg)||(x>t&&t>avg))){const m=Math.ceil((C-t*Q)/(t-x)-1e-9);plan='Buy # more shares, about $ before fees.'.replace('#',fm(m,0)).replace('$',fm(m*x,2))}
 if(invalid)plan='Complete the share count, price and any fee on each started row. Incomplete or invalid rows are excluded from the totals.';
-return{avg:Q?fm(avg,4).replace(/(\.\d\d\d*?)0+$/,'$1'):'0',q:fm(Q,0),c:fm(C,2),f:fm(F,2),t:s.t,x:s.x,plan,setT:(ev)=>this.setState({t:ev.target.value}),setX:(ev)=>this.setState({x:ev.target.value}),
+return{avg:Q?fm(avg,4).replace(/(\.\d\d\d*?)0+$/,'$1'):'0',q:Q.toLocaleString('en-US',{maximumSignificantDigits:15}),c:fm(C,2),f:fm(F,2),t:s.t,x:s.x,plan,setT:(ev)=>this.setState({t:ev.target.value}),setX:(ev)=>this.setState({x:ev.target.value}),
 add:()=>this.setState((o)=>({lots:[...o.lots,{q:'',p:'',f:''}]})),
 lots:s.lots.map((r,i)=>({...r,setQ:upd(i,'q'),setP:upd(i,'p'),setF:upd(i,'f'),del:()=>this.setState((o)=>({lots:o.lots.length>1?o.lots.filter((_,j)=>j!==i):o.lots}))}))}}}
 </script>
